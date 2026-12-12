@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>永源化工 — 自動配櫃與最佳化計價系統 v2</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style rel="stylesheet" crossorigin>
+    :root {
+      --yy-primary: #1e3a8a;
+      --yy-primary-light: #eff6ff;
+      --yy-accent: #0284c7;
+      --yy-success: #059669;
+      --yy-warning: #d97706;
+      --yy-danger: #dc2626;
+      --yy-copper: #b45309;
+      --yy-bg: #f1f5f9;
+      --yy-card-border: #e2e8f0
+    }
+
+    body {
+      background-color: var(--yy-bg);
+      color: #1e293b;
+      padding-bottom: 72px;
+      font-family: -apple-system, BlinkMacSystemFont, Segoe UI, PingFang TC, Microsoft JhengHei, sans-serif
+    }
+
+    @media (min-width:992px) {
+      body {
+        padding-bottom: 28px
+      }
+    }
+
+    .yy-navbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      box-shadow: 0 2px 10px #0f172a29
+    }
+
+    .yy-navbar.yy-navbar-a {
+      background: linear-gradient(135deg, #1e293b 0%, #92400e 100%)
+    }
+
+    @media (min-width:992px) {
+      .yy-sidebar-col {
+        height: calc(100vh - 84px);
+        position: sticky;
+        top: 68px;
+        overflow-y: auto
+      }
+    }
+
+    .yy-card {
+      border: 1px solid var(--yy-card-border);
+      background: #fff;
+      border-radius: .75rem;
+      box-shadow: 0 1px 3px #0f172a0d
+    }
+
+    .profile-pill-bar {
+      flex-wrap: wrap;
+      gap: .5rem;
+      display: flex
+    }
+
+    .profile-pill {
+      color: #334155;
+      cursor: pointer;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: .6rem;
+      padding: .45rem .9rem;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: all .16s
+    }
+
+    .profile-pill:hover {
+      border-color: var(--yy-accent);
+      background: #f0f9ff
+    }
+
+    .profile-pill.active {
+      border-color: var(--yy-accent);
+      color: #fff;
+      background: linear-gradient(#0284c7 0%, #0369a1 100%);
+      box-shadow: 0 3px 8px #0284c747
+    }
+
+    .rule-chip {
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      border-radius: 999px;
+      align-items: center;
+      gap: .25rem;
+      padding: .2rem .55rem;
+      font-size: .76rem;
+      font-weight: 600;
+      display: inline-flex
+    }
+
+    .rule-chip.chip-warn {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #fde68a
+    }
+
+    .rule-chip.chip-danger {
+      color: #991b1b;
+      background: #fee2e2;
+      border-color: #fecaca
+    }
+
+    .rule-chip.chip-success {
+      color: #065f46;
+      background: #d1fae5;
+      border-color: #a7f3d0
+    }
+
+    .yy-nav-tabs {
+      border-bottom: 2px solid #e2e8f0;
+      flex-wrap: nowrap;
+      gap: .25rem;
+      overflow: auto hidden
+    }
+
+    .yy-nav-tabs .nav-link {
+      white-space: nowrap;
+      color: #475569;
+      border: none;
+      border-bottom: 3px solid #0000;
+      border-radius: .5rem .5rem 0 0;
+      padding: .65rem 1rem;
+      font-size: .9rem;
+      font-weight: 600
+    }
+
+    .yy-nav-tabs .nav-link:hover {
+      color: #0f172a;
+      background-color: #f8fafc
+    }
+
+    .yy-nav-tabs .nav-link.active {
+      color: var(--yy-accent);
+      border-bottom-color: var(--yy-accent);
+      background-color: #fff
+    }
+
+    .filter-accordion .accordion-button {
+      color: #1e293b;
+      background: #f8fafc;
+      padding: .6rem .95rem;
+      font-size: .88rem;
+      font-weight: 700
+    }
+
+    .filter-accordion .accordion-button:not(.collapsed) {
+      color: #1e3a8a;
+      box-shadow: none;
+      background: #eff6ff
+    }
+
+    .ms-picker {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: .5rem;
+      padding: .45rem
+    }
+
+    .ms-tags-area {
+      flex-wrap: wrap;
+      gap: .3rem;
+      min-height: 28px;
+      max-height: 82px;
+      margin-bottom: .35rem;
+      display: flex;
+      overflow-y: auto
+    }
+
+    .ms-tag {
+      color: #0369a1;
+      background-color: #e0f2fe;
+      border: 1px solid #bae6fd;
+      border-radius: .35rem;
+      align-items: center;
+      gap: .25rem;
+      padding: .12rem .45rem;
+      font-size: .78rem;
+      font-weight: 600;
+      display: inline-flex
+    }
+
+    .ms-tag-remove {
+      cursor: pointer;
+      color: #0284c7;
+      background: 0 0;
+      border: none;
+      padding: 0 2px;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .ms-tag-remove:hover {
+      color: #dc2626
+    }
+
+    .ms-options-list {
+      border-top: 1px solid #f1f5f9;
+      max-height: 155px;
+      padding-top: .3rem;
+      overflow-y: auto
+    }
+
+    .ms-option-item {
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      border-radius: .35rem;
+      align-items: center;
+      gap: .45rem;
+      padding: .22rem .4rem;
+      font-size: .8rem;
+      display: flex
+    }
+
+    .ms-option-item:hover {
+      background-color: #f1f5f9
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: .65rem;
+      height: 100%;
+      padding: .75rem .9rem;
+      box-shadow: 0 1px 2px #0f172a0a
+    }
+
+    .kpi-card.kpi-profit {
+      background: linear-gradient(#fff 0%, #f0fdf4 100%);
+      border-left-color: #059669
+    }
+
+    .kpi-card.kpi-cu {
+      border-left-color: #b45309
+    }
+
+    .kpi-card.kpi-score {
+      border-left-color: #4f46e5
+    }
+
+    .kpi-label {
+      color: #64748b;
+      margin-bottom: .18rem;
+      font-size: .76rem;
+      font-weight: 600
+    }
+
+    .kpi-value {
+      color: #0f172a;
+      word-break: break-word;
+      margin-bottom: .2rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2
+    }
+
+    .kpi-sub {
+      color: #0369a1;
+      background-color: #f0f9ff;
+      border-radius: 999px;
+      padding: .08rem .42rem;
+      font-size: .74rem;
+      font-weight: 600;
+      display: inline-block
+    }
+
+    .yy-table-container {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: .5rem;
+      max-height: 420px;
+      overflow: auto
+    }
+
+    .yy-table {
+      white-space: nowrap;
+      margin-bottom: 0;
+      font-size: .83rem
+    }
+
+    .yy-table thead th {
+      color: #334155;
+      z-index: 2;
+      background-color: #f1f5f9;
+      border-bottom: 2px solid #cbd5e1;
+      padding: .5rem .7rem;
+      font-weight: 700;
+      position: sticky;
+      top: 0
+    }
+
+    .yy-table tbody td {
+      vertical-align: middle;
+      padding: .42rem .7rem
+    }
+
+    .yy-table th.sticky-col,
+    .yy-table td.sticky-col {
+      z-index: 1;
+      background-color: #fff;
+      border-right: 1px solid #cbd5e1;
+      position: sticky;
+      left: 0
+    }
+
+    .yy-table thead th.sticky-col {
+      z-index: 3;
+      background-color: #e2e8f0
+    }
+
+    .tier-editor-table input[type=number] {
+      min-width: 78px;
+      padding: .22rem .4rem;
+      font-size: .84rem
+    }
+
+    .mobile-sticky-bar {
+      z-index: 1030;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      background: #0f172af5;
+      padding: .55rem .9rem;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      box-shadow: 0 -3px 12px #0003
+    }
+
+    .form-label {
+      color: #334155;
+      margin-bottom: .2rem;
+      font-size: .82rem;
+      font-weight: 600
+    }
+
+    .form-text {
+      font-size: .73rem
+    }
+
+    .hub-card {
+      color: inherit;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 1rem;
+      height: 100%;
+      text-decoration: none;
+      transition: all .2s;
+      display: block
+    }
+
+    .hub-card:hover {
+      border-color: var(--yy-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px #0f172a1a
+    }
+
+    .hub-card.hub-a:hover {
+      border-color: #b45309
+    }
+
+    /*$vite$:1*/
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-dark yy-navbar px-3 py-3">
+    <div class="container">
+      <span class="navbar-brand fw-bold mb-0 d-flex align-items-center gap-2 fs-5">
+        <span>📦</span>
+        <span>永源化工 — 自動配櫃與最佳化計價系統 v2</span>
+      </span>
+      <span class="badge bg-info text-dark fw-semibold"></span>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark mb-2">請選擇客戶計價系統入口</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-6 col-lg-5">
+        <a href="customer_a.html" class="hub-card hub-a p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge bg-warning text-dark fs-6 px-3 py-2">🏭 A 客戶專用</span>
+            <span class="text-muted small fw-semibold">customer_a.html</span>
+          </div>
+          <h4 class="fw-bold text-dark mb-2">A 客戶 — 乾基 DMT 門檻回收率計價</h4>
+          <p class="text-muted small mb-3">
+            專為乾基 DMT 計價設計，移除所有階梯客戶干擾欄位，支援雙模式一鍵切換與日圓費用自動換算。
+          </p>
+          <ul class="list-unstyled small text-secondary mb-4">
+            <li class="mb-1"><i
+                class="bi bi-check-circle-fill text-warning me-2"></i><strong>with_pm</strong>：五金屬乾基門檻回收率計價</li>
+            <li class="mb-1"><i
+                class="bi bi-check-circle-fill text-warning me-2"></i><strong>cu_only</strong>：純銅乾基階梯回收率（貴金屬不計價）</li>
+            <li class="mb-1"><i class="bi bi-check-circle-fill text-warning me-2"></i>雙模式獨立日圓 RC、乾/濕重運費、含水率超標與未達門檻罰款
+            </li>
+            <li><i class="bi bi-check-circle-fill text-warning me-2"></i>支援單櫃／多櫃、整批／拆批與 4 工作表 Excel 匯出</li>
+          </ul>
+          <div class="btn btn-warning w-100 fw-bold text-dark">
+            進入 A 客戶配櫃系統 <i class="bi bi-arrow-right ms-1"></i>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-5">
+        <a href="customer_tier.html" class="hub-card p-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge bg-primary fs-6 px-3 py-2">📊 B / C / D / E 及自定義客戶</span>
+            <span class="text-muted small fw-semibold">customer_tier.html</span>
+          </div>
+          <h4 class="fw-bold text-dark mb-2">階梯客戶 — 濕基 WMT 階梯折數計價</h4>
+          <p class="text-muted small mb-3">
+            全面整合 B、C、D、E 與自定義客戶為「統一客戶方案（Unified Profile）」，切換方案立即同步折數表、運費扣減與專屬配櫃規則。
+          </p>
+          <ul class="list-unstyled small text-secondary mb-4">
+            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>唯一客戶方案選擇器，徹底消除試算與編輯不同步問題</li>
+            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>內建 <strong>E 客戶</strong>（排除 X
+              料算貴金屬、銅≥5%）與 <strong>B 客戶</strong>（禁收 B、銅落差≤7%）</li>
+            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>支援自由新增、複製、更名、刪除客戶方案與五金屬階梯表</li>
+            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>相容匯入舊版 <code>blending_config.json</code> 與
+              Excel 報表匯出</li>
+          </ul>
+          <div class="btn btn-primary w-100 fw-bold">
+            進入階梯客戶配櫃系統 <i class="bi bi-arrow-right ms-1"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
